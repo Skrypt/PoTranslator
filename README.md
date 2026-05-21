@@ -1,6 +1,6 @@
 # Orchard Core PoTranslator
 
-A .NET 10 command-line tool for translating PO/POT files using Google Translate or AI providers.
+A .NET 10 command-line tool for translating PO/POT files using Google Translate, DeepL, or AI providers.
 
 ## Quick Start
 
@@ -75,6 +75,32 @@ export GOOGLE_API_KEY="YOUR_GOOGLE_API_KEY"
 dotnet run -- --provider google-api-key --lang fr \
   --po-source ./source --po-dest ./output
 ```
+
+### DeepL
+
+Uses the DeepL Translation API. The SDK automatically routes requests to the free (`api-free.deepl.com`) or pro (`api.deepl.com`) endpoint based on the key — free-tier keys end with `:fx`.
+
+**Setup:**
+
+1. Create an account at [deepl.com](https://www.deepl.com/)
+2. Subscribe to the free or pro API plan under **Account > API**
+3. Copy your authentication key from the account page
+
+**Usage:**
+
+```bash
+# Option 1: Pass API key directly
+dotnet run -- --provider deepl --lang fr \
+  --api-key YOUR_DEEPL_API_KEY \
+  --po-source ./source --po-dest ./output
+
+# Option 2: Use environment variable
+export DEEPL_API_KEY="YOUR_DEEPL_API_KEY"
+dotnet run -- --provider deepl --lang fr \
+  --po-source ./source --po-dest ./output
+```
+
+> **Note:** DeepL requires specific language codes for some languages. For English use `EN-US` or `EN-GB`; for Portuguese use `PT-BR` or `PT-PT`; for Chinese use `ZH-HANS` or `ZH-HANT`.
 
 ### OpenAI
 
