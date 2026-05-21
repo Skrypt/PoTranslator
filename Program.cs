@@ -9,6 +9,7 @@ var providerOption = new Option<string>("--provider")
         Translation provider to use:
           google-service-account  Google Translate with service account credentials
           google-api-key          Google Translate with API key
+          deepl                   DeepL translation API
           openai                  OpenAI API (default model: gpt-4.1-nano)
           anthropic               Anthropic Claude API (default model: claude-sonnet-4-5-20250514)
           github-models           GitHub Models / Copilot (default model: gpt-4.1-nano)
@@ -37,7 +38,7 @@ var poDestOption = new Option<string>("--po-dest")
 
 var apiKeyOption = new Option<string?>("--api-key")
 {
-    Description = "API key (or set via env: GOOGLE_API_KEY, OPENAI_API_KEY, ANTHROPIC_API_KEY, GITHUB_TOKEN, OPENROUTER_API_KEY)",
+    Description = "API key (or set via env: GOOGLE_API_KEY, DEEPL_API_KEY, OPENAI_API_KEY, ANTHROPIC_API_KEY, GITHUB_TOKEN, OPENROUTER_API_KEY)",
 };
 
 var projectIdOption = new Option<string?>("--project-id")
@@ -159,6 +160,7 @@ static ITranslationProvider CreateProvider(string provider, string? apiKey, stri
     {
         "google-service-account" => CreateGoogleServiceAccount(credentials),
         "google-api-key" => new GoogleApiKeyTranslateProvider(ResolveApiKey(apiKey, "GOOGLE_API_KEY")),
+        "deepl" => new DeepLProvider(ResolveApiKey(apiKey, "DEEPL_API_KEY")),
         "openai" => OpenAiCompatibleProvider.CreateOpenAi(
             ResolveApiKey(apiKey, "OPENAI_API_KEY"),
             model ?? "gpt-4.1-nano"),
@@ -172,7 +174,7 @@ static ITranslationProvider CreateProvider(string provider, string? apiKey, stri
             ResolveApiKey(apiKey, "OPENROUTER_API_KEY"),
             model ?? "anthropic/claude-sonnet-4-5-20250514"),
         _ => throw new ArgumentException(
-            $"Unknown provider '{provider}'. Valid providers: google-service-account, google-api-key, openai, anthropic, github-models, openrouter"),
+            $"Unknown provider '{provider}'. Valid providers: google-service-account, google-api-key, deepl, openai, anthropic, github-models, openrouter"),
     };
 }
 
