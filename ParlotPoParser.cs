@@ -277,7 +277,7 @@ public static class ParlotPoParser
                 entry.Comments = comments;
             }
 
-            catalog.Add(entry);
+            AddOrSkipDuplicate(catalog, entry);
         }
         else
         {
@@ -292,10 +292,22 @@ public static class ParlotPoParser
                 entry.Comments = comments;
             }
 
-            catalog.Add(entry);
+            AddOrSkipDuplicate(catalog, entry);
         }
 
         ctx.Reset();
+    }
+
+    private static void AddOrSkipDuplicate(POCatalog catalog, IPOEntry entry)
+    {
+        try
+        {
+            catalog.Add(entry);
+        }
+        catch (ArgumentException)
+        {
+            // Duplicate key — the first occurrence wins; skip this one.
+        }
     }
 
     private static void ParseHeaders(POCatalog catalog, string headerString)
